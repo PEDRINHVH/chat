@@ -1230,6 +1230,101 @@
         .zr-legal-footer nav a { color: #128C7E; text-decoration: none; font-weight: 600; }
         .zr-legal-footer nav a:hover { text-decoration: underline; }
         .zr-legal-footer nav span { margin: 0 5px; color: #94a3b8; }
+
+        /* ===== Tela de análise: layout do mock aprovado, travada no celular ===== */
+        body.em-analise { display:block; padding:0; overflow:hidden; overscroll-behavior:none; }
+        body.em-analise #step-analysis { height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+        .col-l, .col-r { display:contents; }
+        body.em-analise .top-bar { flex:none; }
+        body.em-analise .container {
+            max-width:480px; width:100%; margin:0 auto; flex:1 1 auto; min-height:0;
+            padding:10px 14px calc(8px + env(safe-area-inset-bottom));
+            display:flex; flex-direction:column; gap:8px; justify-content:space-evenly;
+        }
+        .vsl-label { margin:0; }
+        .watch-tag { font-size:10px; padding:3px 9px; margin-bottom:5px; }
+        .promise { font-size:18px; font-weight:800; color:var(--wa-darker); line-height:1.25; margin:0; }
+        .vsl-area { flex:0 0 auto; width:100%; }
+        .vsl-wrapper { width:100%; margin:0; }
+        .sound-hint { text-align:center; font-size:11px; color:var(--text-muted); }
+        body.em-analise .cta-btn-wrap { margin:0; }
+        body.em-analise .cta-btn-wrap.hide { display:none !important; }
+        body.em-analise .cta-btn { height:52px; padding:0 14px; font-size:15.5px; }
+        body.em-analise .analysis-block { padding:12px 14px; margin:0; border-radius:18px; }
+        body.em-analise .profile-progress-row { margin-bottom:9px; }
+        body.em-analise .avatar-wrap { width:46px; height:46px; }
+        body.em-analise .avatar-wrap svg { width:100%; height:100%; display:block; }
+        body.em-analise .avatar-wrap svg circle[stroke="url(#ringGrad)"] { stroke-width:2.6; }
+        body.em-analise .profile-avatar { top:3px; left:3px; width:calc(100% - 6px); height:calc(100% - 6px); }
+        body.em-analise .avatar-scan-line { left:3px; right:3px; width:auto; }
+        body.em-analise .profile-number { font-size:14px; }
+        body.em-analise .pct-number { font-size:26px; }
+        body.em-analise .prog-track { height:8px; margin-bottom:9px; }
+        body.em-analise .wait-text { font-size:11px; }
+        body.em-analise .spied-text { margin:0; font-size:10.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--text-muted); text-align:left; }
+        body.em-analise .items-list { flex:1 1 0; min-height:0; overflow:hidden; gap:7px; margin:0; }
+        body.em-analise .analysis-item { flex:1 1 0; min-height:44px; padding:11px 13px; gap:11px; border-radius:14px; }
+        body.em-analise .item-icon { width:38px; height:38px; border-radius:11px; }
+        body.em-analise .item-icon svg { width:20px; height:20px; }
+        body.em-analise .item-text h4 { font-size:15px; }
+        body.em-analise .item-text p { font-size:13px; }
+        body.em-analise .trust { margin:0; font-size:11px; display:flex; align-items:center; justify-content:center; gap:6px; text-align:center; color:var(--text-muted); }
+        body.em-analise .trust svg { width:13px; height:13px; flex:none; color:var(--wa-dark); }
+        body.em-analise .zr-legal-footer { display:none; }
+
+        body.is-done { overflow-y:auto; height:auto; min-height:100%; }
+        body.is-done #step-analysis { height:auto; min-height:100dvh; overflow:visible; }
+        body.is-done .container { flex:0 0 auto; justify-content:flex-start; }
+        body.is-done .items-list, body.is-done .analysis-item { flex:0 0 auto; }
+        body.is-done .sound-hint, body.is-done .trust { display:none; }
+
+        @media (max-height:900px) {
+            body.em-analise .spied-text { display:none; }
+        }
+        @media (max-height:860px) {
+            .sound-hint, .trust { display:none; }
+            .promise { font-size:16px; }
+            body.em-analise .analysis-item { padding:9px 11px; }
+            body.em-analise .item-icon { width:34px; height:34px; }
+            body.em-analise .item-icon svg { width:18px; height:18px; }
+            body.em-analise .item-text h4 { font-size:14.5px; }
+            body.em-analise .item-text p { font-size:12.5px; }
+        }
+        @media (max-height:740px) {
+            .watch-tag, body.em-analise .status-pill, body.em-analise .item-text p, body.em-analise .top-bar { display:none; }
+            .promise { font-size:15px; }
+            body.em-analise .analysis-block { padding:8px 11px; border-radius:14px; }
+            body.em-analise .profile-progress-row { margin-bottom:7px; }
+            body.em-analise .avatar-wrap { width:38px; height:38px; }
+            body.em-analise .profile-avatar { top:3px; left:3px; width:calc(100% - 6px); height:calc(100% - 6px); }
+            body.em-analise .pct-number { font-size:20px; }
+            body.em-analise .analysis-item { padding:5px 9px; border-radius:11px; min-height:30px; }
+            body.em-analise .item-icon { width:26px; height:26px; border-radius:8px; }
+            body.em-analise .item-icon svg { width:14px; height:14px; }
+            body.em-analise .item-text h4 { font-size:13px; }
+            body.em-analise .items-list { gap:5px; }
+        }
+        @media (max-height:680px) {
+            body.em-analise .promise, body.em-analise .wait-text { display:none; }
+            body.em-analise .vsl-area { height:26vh; display:flex; align-items:center; justify-content:center; }
+            body.em-analise .vsl-wrapper { width:auto; height:100%; aspect-ratio:16/9; }
+            body.em-analise .analysis-item { min-height:26px; padding:4px 8px; }
+            body.em-analise .item-icon { width:24px; height:24px; }
+            body.em-analise .items-list { gap:3px; }
+        }
+        @media (max-height:640px) { body.em-analise .zr-legal-footer { display:none; } }
+
+        @media (min-width:900px) {
+            body.em-analise .container { max-width:1120px; display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:28px; padding:22px 28px 0; align-items:stretch; }
+            .col-l, .col-r { display:flex; flex-direction:column; gap:12px; min-height:0; }
+            .vsl-area { flex:1 1 auto; min-height:200px; display:flex; align-items:center; justify-content:center; container-type:size; }
+            .vsl-wrapper { width:min(100cqw, calc(100cqh * 16 / 9)); }
+            .promise { font-size:21px; }
+            .items-list { flex:1 1 auto; }
+            body.em-analise .analysis-item { padding:13px 14px; }
+            body.em-analise .item-text h4 { font-size:15px; }
+            body.em-analise .item-text p { font-size:13px; }
+        }
     </style>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -1312,168 +1407,166 @@
     <div class="top-bar">⚠️ Análise em andamento — não feche esta página</div>
 
     <div class="container">
-        <div style="margin-bottom: 22px;">
+        <div class="col-l">
             <div class="vsl-label">
                 <span class="watch-tag">▶ ASSISTA AGORA</span>
-                <h2>Assista a este vídeo enquanto finalizamos a investigação do número que você nos enviou.</h2>
+                <p class="promise">Seu relatório fica pronto quando o vídeo terminar.</p>
             </div>
-            <div class="vsl-wrapper">
-                <div id="vturb-container"></div>
-                <img id="pause-overlay" class="pause-overlay" src="/assets/pause-overlay.png" alt="Vídeo pausado">
+            <div class="vsl-area">
+                <div class="vsl-wrapper">
+                    <div id="vturb-container"></div>
+                    <img id="pause-overlay" class="pause-overlay" src="/assets/pause-overlay.png" alt="Vídeo pausado">
+                </div>
             </div>
-            <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:10px;">🔊 Ative o som para não perder nada</p>
+            <p class="sound-hint">🔊 Ative o som para não perder nada</p>
+            <div id="cta-btn-wrap" class="cta-btn-wrap hide">
+                <button id="cta-btn" type="button" class="cta-btn" aria-disabled="true">🔒 CLIQUE PARA VER O QUE ENCONTRAMOS</button>
+            </div>
         </div>
 
-        <div id="cta-btn-wrap" class="cta-btn-wrap hide">
-            <button id="cta-btn" type="button" class="cta-btn">
-                🔓 CLIQUE PARA VER O QUE ENCONTRAMOS
-            </button>
-        </div>
+        <div class="col-r">
+            <div class="analysis-block">
+                <div class="profile-progress-row">
+                    <div class="avatar-wrap">
+                        <svg viewBox="0 0 44 44" width="46" height="46">
+                            <circle cx="22" cy="22" r="20" fill="none" stroke="#e5e7eb" stroke-width="3"/>
+                            <circle id="avatar-ring" cx="22" cy="22" r="20" fill="none"
+                                stroke="url(#ringGrad)" stroke-width="3"
+                                stroke-linecap="round"
+                                stroke-dasharray="125.6" stroke-dashoffset="125.6"
+                                style="transform:rotate(-90deg); transform-origin:center;">
+                            </circle>
+                            <defs>
+                                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#25D366"/>
+                                    <stop offset="100%" stop-color="#128C7E"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="avatar-scan-line"></div>
+                        <img id="profile-avatar" class="profile-avatar" src="" alt="" style="display:none;">
+                        <div id="avatar-fallback" class="profile-avatar" style="display:flex; background:linear-gradient(135deg,#128C7E,#075E54); align-items:center; justify-content:center;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                    </div>
 
-        <div class="analysis-block">
-            <div class="profile-progress-row">
-                <div class="avatar-wrap">
-                    <svg viewBox="0 0 44 44" width="56" height="56">
-                        <circle cx="22" cy="22" r="20" fill="none" stroke="#e5e7eb" stroke-width="3"/>
-                        <circle id="avatar-ring" cx="22" cy="22" r="20" fill="none"
-                            stroke="url(#ringGrad)" stroke-width="3"
-                            stroke-linecap="round"
-                            stroke-dasharray="125.6" stroke-dashoffset="125.6"
-                            style="transition:stroke-dashoffset 0.4s ease; transform:rotate(-90deg); transform-origin:center;">
-                        </circle>
-                        <defs>
-                            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#25D366"/>
-                                <stop offset="100%" stop-color="#128C7E"/>
-                            </linearGradient>
-                        </defs>
+                    <div class="profile-info">
+                        <div class="profile-number" id="profile-number">Carregando…</div>
+                        <div class="status-pill">
+                            <span class="status-dot"></span>
+                            Sendo analisado agora
+                        </div>
+                    </div>
+
+                    <div class="pct-display">
+                        <div class="pct-number" id="pct-text">0%</div>
+                        <div class="pct-label">
+                            <span id="lbl-analyzing">Analisando</span>
+                            <span id="lbl-done" class="pct-done">Pronto!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prog-track" id="prog-track">
+                    <div class="prog-fill" id="prog-fill"></div>
+                </div>
+
+                <p class="wait-text" id="wait-text">POR FAVOR AGUARDE…</p>
+                <div class="pause-alert" id="pause-alert">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="13"/>
+                        <line x1="12" y1="16.5" x2="12" y2="16.5"/>
                     </svg>
-                    <div class="avatar-scan-line"></div>
-                    <img id="profile-avatar" class="profile-avatar" src="" alt="" style="display:none;">
-                    <div id="avatar-fallback" class="profile-avatar" style="display:flex; background:linear-gradient(135deg,#128C7E,#075E54); align-items:center; justify-content:center;">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
-                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
-                            <circle cx="12" cy="7" r="4"/>
+                    <span>VÍDEO PAUSADO — RETOME PARA CONTINUAR</span>
+                </div>
+                <p class="done-text" id="done-text">
+                    ✅ Investigação completa.<br>
+                    <span style="color:#374151;font-weight:400;font-size:.9rem;">Clique no botão acima para descobrir a verdade.</span>
+                </p>
+            </div>
+
+            <p class="spied-text" id="spied-text">O WhatsApp de <strong id="target-number">+0000</strong> está sendo investigado</p>
+
+            <div class="items-list" id="items-list">
+                <div class="analysis-item" id="item-0">
+                    <div class="item-icon" style="background:rgba(37,211,102,0.12);">
+                        <svg width="20" height="20" fill="none" stroke="#25D366" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
                         </svg>
                     </div>
-                </div>
-
-                <div class="profile-info">
-                    <div class="profile-number" id="profile-number">Carregando…</div>
-                    <div class="status-pill">
-                        <span class="status-dot"></span>
-                        Sendo analisado agora
+                    <div class="item-text">
+                        <h4>Mensagens apagadas</h4>
+                        <p>Conversas excluídas</p>
                     </div>
+                    <div class="item-status"><div class="spinner-ring"></div></div>
                 </div>
 
-                <div class="pct-display">
-                    <div class="pct-number" id="pct-text">0%</div>
-                    <div class="pct-label">
-                        <span id="lbl-analyzing">Analisando</span>
-                        <span id="lbl-done" class="pct-done">Pronto!</span>
+                <div class="analysis-item" id="item-1">
+                    <div class="item-icon" style="background:rgba(236,72,153,0.1);">
+                        <svg width="20" height="20" fill="none" stroke="#f472b6" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="M21 15l-5-5L5 21"/>
+                        </svg>
                     </div>
+                    <div class="item-text">
+                        <h4>Fotos e vídeos privados</h4>
+                        <p>Imagens em conversas privadas</p>
+                    </div>
+                    <div class="item-status"><div class="spinner-ring"></div></div>
+                </div>
+
+                <div class="analysis-item" id="item-2">
+                    <div class="item-icon" style="background:rgba(245,158,11,0.1);">
+                        <svg width="20" height="20" fill="none" stroke="#fbbf24" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="item-text">
+                        <h4>Última conexão real</h4>
+                        <p>Horário exato mesmo que oculto</p>
+                    </div>
+                    <div class="item-status"><div class="spinner-ring"></div></div>
+                </div>
+
+                <div class="analysis-item" id="item-3">
+                    <div class="item-icon" style="background:rgba(99,102,241,0.1);">
+                        <svg width="20" height="20" fill="none" stroke="#818cf8" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="item-text">
+                        <h4>Contatos e grupos ocultos</h4>
+                        <p>Pessoas e grupos em segredo</p>
+                    </div>
+                    <div class="item-status"><div class="spinner-ring"></div></div>
+                </div>
+
+                <div class="analysis-item" id="item-4">
+                    <div class="item-icon" style="background:rgba(16,185,129,0.1);">
+                        <svg width="20" height="20" fill="none" stroke="#34d399" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="item-text">
+                        <h4>Localização em tempo real</h4>
+                        <p>Localização compartilhada detectada</p>
+                    </div>
+                    <div class="item-status"><div class="spinner-ring"></div></div>
                 </div>
             </div>
 
-            <div class="prog-track" id="prog-track">
-                <div class="prog-fill" id="prog-fill"></div>
-            </div>
-
-            <div class="pause-alert" id="pause-alert">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <line x1="12" y1="8" x2="12" y2="13"/>
-                    <line x1="12" y1="16.5" x2="12" y2="16.5"/>
-                </svg>
-                <span>VÍDEO PAUSADO — DÊ PLAY NO VÍDEO PARA CONTINUAR A ANÁLISE</span>
-            </div>
-
-            <p class="wait-text" id="wait-text">POR FAVOR AGUARDE…</p>
-            <p class="spied-text" id="spied-text">O WhatsApp de <strong id="target-number">+0000</strong> está sendo investigado</p>
-            <p class="done-text" id="done-text">
-                ✅ Investigação completa.<br>
-                <span style="color:#374151;font-weight:400;font-size:.9rem;">Clique no botão acima para descobrir a verdade.</span>
-            </p>
-        </div>
-
-        <div class="items-list" id="items-list">
-            <div class="analysis-item" id="item-0">
-                <div class="item-icon" style="background:rgba(37,211,102,0.12);">
-                    <svg width="20" height="20" fill="none" stroke="#25D366" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-                    </svg>
-                </div>
-                <div class="item-text">
-                    <h4>Mensagens apagadas</h4>
-                    <p>Conversas excluídas</p>
-                </div>
-                <div class="item-status"><div class="spinner-ring"></div></div>
-            </div>
-
-            <div class="analysis-item" id="item-1">
-                <div class="item-icon" style="background:rgba(236,72,153,0.1);">
-                    <svg width="20" height="20" fill="none" stroke="#f472b6" stroke-width="2" viewBox="0 0 24 24">
-                        <rect x="3" y="3" width="18" height="18" rx="2"/>
-                        <circle cx="8.5" cy="8.5" r="1.5"/>
-                        <path d="M21 15l-5-5L5 21"/>
-                    </svg>
-                </div>
-                <div class="item-text">
-                    <h4>Fotos e vídeos privados</h4>
-                    <p>Imagens em conversas privadas</p>
-                </div>
-                <div class="item-status"><div class="spinner-ring"></div></div>
-            </div>
-
-            <div class="analysis-item" id="item-2">
-                <div class="item-icon" style="background:rgba(245,158,11,0.1);">
-                    <svg width="20" height="20" fill="none" stroke="#fbbf24" stroke-width="2" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="12 6 12 12 16 14"/>
-                    </svg>
-                </div>
-                <div class="item-text">
-                    <h4>Última conexão real</h4>
-                    <p>Horário exato mesmo que oculto</p>
-                </div>
-                <div class="item-status"><div class="spinner-ring"></div></div>
-            </div>
-
-            <div class="analysis-item" id="item-3">
-                <div class="item-icon" style="background:rgba(99,102,241,0.1);">
-                    <svg width="20" height="20" fill="none" stroke="#818cf8" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                        <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
-                    </svg>
-                </div>
-                <div class="item-text">
-                    <h4>Contatos e grupos ocultos</h4>
-                    <p>Pessoas e grupos em segredo</p>
-                </div>
-                <div class="item-status"><div class="spinner-ring"></div></div>
-            </div>
-
-            <div class="analysis-item" id="item-4">
-                <div class="item-icon" style="background:rgba(16,185,129,0.1);">
-                    <svg width="20" height="20" fill="none" stroke="#34d399" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/>
-                        <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                </div>
-                <div class="item-text">
-                    <h4>Localização em tempo real</h4>
-                    <p>Localização compartilhada detectada</p>
-                </div>
-                <div class="item-status"><div class="spinner-ring"></div></div>
-            </div>
-        </div>
-
-        <div class="ssl-badge">
-            <div class="ssl-icon">🔐</div>
-            <div class="ssl-text">Esta ferramenta é 100% anônima</div>
-            <div class="ssl-sub">Não responda mensagens para se manter discreto.</div>
+            <p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Esta página não pede senha nem código do WhatsApp.</p>
         </div>
     </div>
+
     <footer class="zr-legal-footer">
         <p><strong>ZapRadar</strong> · Não afiliado ao WhatsApp, Meta ou Facebook.</p>
         <p>Resultados ilustrativos e podem variar conforme o número analisado.</p>
@@ -1744,6 +1837,7 @@
     }
 
     let oPlayer = null;
+    let pintarTempoFn = null;
     let vslAberta = false;
     let seguraTimer = null;
     let cronometro = null;
@@ -1810,11 +1904,15 @@
             playerEl.classList.toggle('zr-paused', !tocando);
         }
 
+        let tempoMax = 0;
         function pintarTempo() {
             const frac = Math.min(Math.max(video.currentTime / PITCH_SEGUNDOS, 0), 1);
-            const linear = Math.min(frac * PROGRESS_SPEED, 1);
+            let linear = Math.min(frac * PROGRESS_SPEED, 1);
+            if (linear < tempoMax) linear = tempoMax;
+            tempoMax = linear;
             const eased = Math.pow(linear, 0.30);
             progressFill.style.width = (eased * 100) + '%';
+            pintar(linear);
         }
 
         function alternarPlay() {
@@ -1838,6 +1936,7 @@
         video.addEventListener('timeupdate', pintarTempo);
         video.addEventListener('loadedmetadata', pintarTempo);
 
+        pintarTempoFn = pintarTempo;
         pintarControles();
         pintarTempo();
 
@@ -1927,7 +2026,7 @@
 
         analiseComecou = true;
         stepInput.style.display = 'none';
-        stepAnalysis.style.display = 'block';
+        stepAnalysis.style.display = 'flex';
         document.body.classList.add('em-analise');
         document.title = 'Analisando…';
 
@@ -2057,7 +2156,7 @@
             modoVideo = true;
             pausadoDesde = null;
             esconderAvisoPausa();
-            pintar(tempo / PITCH_SEGUNDOS);
+            if (pintarTempoFn) pintarTempoFn(); else pintar(tempo / PITCH_SEGUNDOS);
             return;
         }
 
@@ -2079,6 +2178,7 @@
         } catch (e) {}
         if (!pelaMarca) lsSet('pitch_visto:' + PLAYER_ID, String(Date.now()));
         fracaoMax = 1;
+        document.body.classList.add('is-done');
 
         clearInterval(cronometro);
         esconderAvisoPausa();
@@ -2106,6 +2206,7 @@
 
 
         const wrap = document.getElementById('cta-btn-wrap');
+        if (ctaBtn) { ctaBtn.textContent = '🔓 CLIQUE PARA VER O QUE ENCONTRAMOS'; ctaBtn.setAttribute('aria-disabled', 'false'); }
         if (wrap) {
             wrap.classList.remove('hide');
             setTimeout(() => {
@@ -2144,6 +2245,7 @@
     });
 
     function restaurarEstado() {
+        if (new URLSearchParams(location.search).has('novo')) { lsDel('wa_estado'); return; }
         let st = null;
         try { st = JSON.parse(lsGet('wa_estado') || 'null'); } catch (e) { return; }
         if (!st || !st.start || !st.digits) return;
@@ -2167,6 +2269,11 @@
     }
 
     restaurarEstado();
+
+    if (!analiseComecou && new URLSearchParams(location.search).has('start')) {
+        phoneInput.value = '11 98765-4321';
+        setTimeout(handleSubmit, 150);
+    }
 })();
 </script>
 </body>
