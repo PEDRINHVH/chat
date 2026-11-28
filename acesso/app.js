@@ -119,12 +119,14 @@
 
   function focusTokens() {
     const el = $('#tokenCount');
+    if (!el) return;
     el.classList.remove('is-flash');
     void el.offsetWidth;
     el.classList.add('is-flash');
   }
 
   function renderWallet() {
+    if (!$('#tokenCount')) return;
     $('#tokenCount').textContent = fmt(state.tokens);
     $('#walletBtn').classList.toggle('is-low', state.tokens < 20);
     const empty = state.tokens < COSTS.search;
@@ -633,7 +635,6 @@
     $('#loverMeta').textContent = rec.loverPhotoUnlocked ? 'foto revelada · alta afinidade' : '1 foto · alta afinidade';
     $('#chatLoverName').textContent = rec.loverPhotoUnlocked ? rec.loverName : '•••••';
     $('#chatLoverStatus').textContent = rec.loverPhotoUnlocked ? 'online agora' : 'contato oculto';
-    $('#loverPhotoBtn').innerHTML = '<span>Ver foto completa</span><span class="btn-cost">' + COSTS.loverPhoto + ' tokens</span>';
     $('#chatBadge').textContent = rec.conversation ? 'completa' : 'amante';
   }
 
@@ -658,7 +659,7 @@
       const key = row.dataset.detail;
       if (rec.unlocked[key]) open++;
       row.classList.toggle('is-open', rec.unlocked[key]);
-      row.querySelector('.detail-lock').innerHTML = rec.unlocked[key] ? 'liberado ✓' : '<span>' + COSTS[key] + '</span> 🔒';
+      row.querySelector('.detail-lock').innerHTML = rec.unlocked[key] ? 'liberado ✓' : '🔒';
       row.querySelectorAll('.detail-value').forEach((e) => e.remove());
       if (rec.unlocked[key]) {
         const val = document.createElement('div');
@@ -676,8 +677,6 @@
   function unlockDetail(key) {
     const rec = currentRecord();
     if (!rec || rec.unlocked[key]) return;
-    if (!requireTokens(COSTS[key], () => unlockDetail(key))) return;
-    spend(COSTS[key]);
     rec.unlocked[key] = true;
     persistRecord(rec);
     renderResult(rec);
@@ -687,8 +686,6 @@
   function unlockLoverPhoto() {
     const rec = currentRecord();
     if (!rec || rec.loverPhotoUnlocked) return;
-    if (!requireTokens(COSTS.loverPhoto, unlockLoverPhoto)) return;
-    spend(COSTS.loverPhoto);
     rec.loverPhotoUnlocked = true;
     persistRecord(rec);
     renderResult(rec);
@@ -698,8 +695,6 @@
   function unlockConversation() {
     const rec = currentRecord();
     if (!rec || rec.conversation) return;
-    if (!requireTokens(COSTS.conversation, unlockConversation)) return;
-    spend(COSTS.conversation);
     rec.conversation = true;
     persistRecord(rec);
     renderResult(rec);
@@ -732,7 +727,7 @@
     $('#progressFill').style.width = '0%';
     $('#progressPercent').textContent = '0%';
     $('#progressStage').textContent = 'Iniciando análise';
-    $('#scanSpent').textContent = COSTS.search + ' tokens';
+    $('#scanSpent').textContent = 'em andamento';
     $('#scanEta').textContent = 'ETA 00:42';
     $('#queueCard').hidden = true;
     $('#priorityBtn').disabled = false;
@@ -777,12 +772,6 @@
         if ($('#queueCard').hidden) return;
         priorityUsed = true;
         if (!state.tokens) { priorityUsed = false; return; }
-        if (!spend(COSTS.priority)) {
-          pendingAction = () => { priorityUsed = false; priority(); };
-          openPaywall(COSTS.priority);
-          return;
-        }
-        $('#scanSpent').textContent = (COSTS.search + COSTS.priority) + ' tokens';
         clearInterval(queueInterval);
         $('#queueCard').hidden = true;
         aiSay('prioridade ativada. a IA começou por você…');
@@ -857,38 +846,11 @@
   }
 
   function extraCheck(rec) {
-    return new Promise((resolve) => {
+    return new Promise(function (resolve) {
       if (!rec) return resolve(false);
-      let done = false;
-      const finish = (ok) => {
-        if (done) return;
-        done = true;
-        pendingSkip = null;
-        closeModal('modalUpgrade');
-        resolve(ok);
-      };
-      $('#upgradeCost').textContent = COSTS.extraCheck;
       openModal('modalUpgrade');
-      $('#upgradeSkipBtn').onclick = () => { pendingAction = null; finish(false); };
-      $('#upgradeConfirmBtn').onclick = () => {
-        if (spend(COSTS.extraCheck)) {
-          $('#scanSpent').textContent = (COSTS.search + COSTS.extraCheck) + ' tokens';
-          aiSay('verificação extra autorizada. confirmando o contato…');
-          finish(true);
-          return;
-        }
-        pendingAction = () => {
-          if (spend(COSTS.extraCheck)) {
-            $('#scanSpent').textContent = (COSTS.search + COSTS.extraCheck) + ' tokens';
-            aiSay('verificação extra autorizada. confirmando o contato…');
-            finish(true);
-          } else {
-            finish(false);
-          }
-        };
-        pendingSkip = () => finish(false);
-        openPaywall(COSTS.extraCheck);
-      };
+      $('#upgradeConfirmBtn').onclick = function () { closeModal('modalUpgrade'); aiSay('verificação extra autorizada. confirmando o contato…'); resolve(true); };
+      $('#upgradeSkipBtn').onclick = function () { closeModal('modalUpgrade'); resolve(false); };
     });
   }
 
@@ -901,8 +863,6 @@
       return;
     }
     err.classList.remove('show');
-    if (!requireTokens(COSTS.search, doSearch)) return;
-    spend(COSTS.search);
     state.searchesToday++;
     const rec = buildRecord(digits);
     resetScanUI(rec);
@@ -924,6 +884,7 @@
   }
 
   function renderBonus() {
+    if (!$('#bonusCard')) return;
     const today = new Date().toDateString();
     const claimed = state.lastBonus === today;
     $('#bonusCard').classList.toggle('is-claimed', claimed);
@@ -1204,12 +1165,6 @@
       $('#phoneError').classList.remove('show');
     });
 
-    $('#walletBtn').addEventListener('click', () => { openPaywall(state.tokens < 20 ? 20 : 0); });
-    $('#buyTokensBtn').addEventListener('click', openPaywall);
-    $('#wlBtn').addEventListener('click', joinWaitlist);
-    $('#wlConfirm').addEventListener('click', confirmWaitlist);
-    $('#wlRef').addEventListener('click', openReferral);
-    $('#wlBonus').addEventListener('click', claimBonus);
     $('#loverPhotoBtn').addEventListener('click', unlockLoverPhoto);
     $('#conversationBtn').addEventListener('click', unlockConversation);
     $('#newSearchBtn').addEventListener('click', () => { setScreen('screenHome'); $('#personPhone').focus(); });
@@ -1249,9 +1204,6 @@
       toast('Histórico limpo');
     });
 
-    $('#referralBtn').addEventListener('click', openReferral);
-    $('#copyRefBtn').addEventListener('click', copyRef);
-    $('#dailyBonusBtn').addEventListener('click', claimBonus);
 
     $('#supportFab').addEventListener('click', () => { openModal('modalSupport'); $('.support-badge').hidden = true; });
     $('#supportForm').addEventListener('submit', (e) => {

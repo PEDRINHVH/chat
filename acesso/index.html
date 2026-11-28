@@ -18,27 +18,11 @@
       <img src="/assets/logo.webp" alt="ZapRadar" class="brand-logo">
       <span class="brand-beta">BETA</span>
     </div>
-    <button class="wallet" id="walletBtn" type="button" aria-label="Abrir loja de tokens">
-      <span class="wallet-bolt">⚡</span>
-      <span class="wallet-count" id="tokenCount">100</span>
-      <span class="wallet-label">tokens</span>
-    </button>
   </header>
 
   <main class="app-main">
 
     <section class="screen" id="screenHome">
-      <div class="plan-strip" id="planStrip">
-        <div class="plan-strip-left">
-          <span class="plan-badge" id="planBadge">FREE</span>
-          <div>
-            <strong id="planTitle">Plano gratuito ativo</strong>
-            <span id="planSub">100 tokens de boas-vindas</span>
-          </div>
-        </div>
-        <span class="plan-renew" id="planRenew">renova em 29d</span>
-      </div>
-
       <div class="hero">
         <span class="hero-chip">📡 Radar nacional ativo</span>
         <h1>Veja o que esse <span class="accent">número</span> faz no WhatsApp</h1>
@@ -55,7 +39,6 @@
 
         <button class="btn btn-green btn-lg" id="searchBtn" type="submit">
           <span>Analisar WhatsApp</span>
-          <span class="btn-cost">35 tokens</span>
         </button>
 
         <div class="search-meta">
@@ -91,23 +74,6 @@
       </div>
       <div class="history-list" id="historyList">
         <p class="empty-state">Nenhuma busca ainda. Seu primeiro resultado aparece aqui.</p>
-      </div>
-
-      <div class="referral-card">
-        <div class="referral-icon">🎁</div>
-        <div class="referral-copy">
-          <strong>Indique e ganhe 75 tokens</strong>
-          <span>Cada amigo que ativar o radar libera saldo extra pra você.</span>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="referralBtn" type="button">Convidar</button>
-      </div>
-
-      <div class="bonus-card" id="bonusCard">
-        <div>
-          <strong>Bônus diário disponível</strong>
-          <span>+10 tokens por abrir o radar hoje.</span>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="dailyBonusBtn" type="button">Resgatar</button>
       </div>
 
       <footer class="app-footer">
@@ -156,7 +122,6 @@
         <div class="queue-timer"><span id="queueClock">01:58</span> restantes</div>
         <button class="btn btn-green" id="priorityBtn" type="button">
           <span>Furar fila com prioridade</span>
-          <span class="btn-cost">20 tokens</span>
         </button>
         <button class="link-btn queue-skip" id="queueSkip" type="button">Aguardar na fila padrão</button>
       </div>
@@ -164,8 +129,8 @@
       <div class="scan-warning">⚠ Não feche esta tela. A IA encerra a análise se você sair.</div>
 
       <div class="scan-tokens">
-        <span>Consumo desta análise</span>
-        <strong id="scanSpent">0 tokens</strong>
+        <span>Análise gratuita · sem limite de tempo</span>
+        <strong id="scanSpent">em andamento</strong>
       </div>
     </section>
 
@@ -206,7 +171,6 @@
             <strong>Foto do amante</strong>
             <button class="btn btn-green btn-sm" id="loverPhotoBtn" type="button">
               <span>Ver foto completa</span>
-              <span class="btn-cost">45 tokens</span>
             </button>
           </div>
         </div>
@@ -239,7 +203,6 @@
         </div>
         <button class="btn btn-green" id="conversationBtn" type="button">
           <span>Desbloquear conversa completa</span>
-          <span class="btn-cost">45 tokens</span>
         </button>
       </div>
 
@@ -252,28 +215,27 @@
         <button class="detail-row" data-detail="lastSeen" type="button">
           <span class="detail-icon">🕒</span>
           <span class="detail-copy"><strong>Última conexão</strong><small>Horário real de atividade</small></span>
-          <span class="detail-lock"><span>15</span> 🔒</span>
+          <span class="detail-lock">🔒</span>
         </button>
         <button class="detail-row" data-detail="location" type="button">
           <span class="detail-icon">📍</span>
           <span class="detail-copy"><strong>Localização aproximada</strong><small>Cidade e estado do número</small></span>
-          <span class="detail-lock"><span>25</span> 🔒</span>
+          <span class="detail-lock">🔒</span>
         </button>
         <button class="detail-row" data-detail="deleted" type="button">
           <span class="detail-icon">🗑️</span>
           <span class="detail-copy"><strong>Mensagens apagadas</strong><small>Registros removidos nos últimos 7 dias</small></span>
-          <span class="detail-lock"><span>20</span> 🔒</span>
+          <span class="detail-lock">🔒</span>
         </button>
         <button class="detail-row" data-detail="risk" type="button">
           <span class="detail-icon">🛡️</span>
           <span class="detail-copy"><strong>Índice de risco</strong><small>Score de interações suspeitas</small></span>
-          <span class="detail-lock"><span>25</span> 🔒</span>
+          <span class="detail-lock">🔒</span>
         </button>
       </div>
 
       <div class="result-actions">
         <button class="btn btn-green" id="newSearchBtn" type="button">Nova busca</button>
-        <button class="btn btn-outline" id="buyTokensBtn" type="button">Entrar na fila</button>
       </div>
 
       <p class="result-disclaimer">Análise gerada pela IA do ZapRadar a partir de sinais públicos do WhatsApp. Conversas e fotos podem ter mais de um envolvido.</p>
@@ -321,7 +283,6 @@
   <nav class="tabbar" aria-label="Navegação">
     <button class="tab is-active" data-screen="home" type="button"><span class="tab-icon">📡</span><span>Radar</span></button>
     <button class="tab" data-open="history" type="button"><span class="tab-icon">🕘</span><span>Histórico</span></button>
-    <button class="tab" data-open="store" type="button"><span class="tab-icon">⚡</span><span>Tokens</span></button>
     <button class="tab" data-open="support" type="button"><span class="tab-icon">💬</span><span>Ajuda</span></button>
   </nav>
 
@@ -338,7 +299,7 @@
     <div class="modal-logo"><img src="/assets/logo.webp" alt="ZapRadar"></div>
     <span class="modal-kicker">Acesso liberado</span>
     <h2 id="onboardTitle">Ative seu radar grátis</h2>
-    <p class="modal-sub">Você ganhou <strong>100 tokens</strong> de boas-vindas para a primeira busca completa.</p>
+    <p class="modal-sub">Uma análise gratuita, sem instalar aplicativo e sem avisar o contato.</p>
     <form id="onboardForm" autocomplete="off">
       <label class="field-label" for="onboardName">Seu nome</label>
       <input class="field" id="onboardName" type="text" placeholder="Como podemos te chamar?" maxlength="40" required>
@@ -346,66 +307,9 @@
       <input class="field" id="onboardPhone" type="tel" placeholder="(11) 99999-0000" maxlength="16" inputmode="numeric" required>
       <label class="field-label" for="onboardEmail">Seu e-mail</label>
       <input class="field" id="onboardEmail" type="email" placeholder="voce@email.com" maxlength="120" inputmode="email" autocomplete="email" required>
-      <button class="btn btn-green btn-lg" type="submit">Ativar radar e ganhar 100 tokens</button>
+      <button class="btn btn-green btn-lg" type="submit">Ativar radar grátis</button>
     </form>
     <p class="modal-fine">Ao ativar você concorda com os <button class="link-btn" data-modal="terms" type="button">Termos</button> e a <button class="link-btn" data-modal="privacy" type="button">Política de Privacidade</button>.</p>
-  </div>
-</section>
-
-<section class="modal" id="modalPaywall" role="dialog" aria-modal="true" aria-labelledby="paywallTitle" hidden>
-  <div class="modal-sheet modal-wide">
-    <button class="modal-close" data-close="modalPaywall" type="button" aria-label="Fechar">✕</button>
-    <span class="modal-kicker modal-kicker-red">Acesso gratuito encerrado</span>
-    <h2 id="paywallTitle">Seu acesso gratuito acabou</h2>
-    <p class="modal-sub" id="paywallSub">Sua análise continua na fila. Entre na lista de liberação e o saldo é renovado quando uma vaga abrir.</p>
-
-    <div class="balance-meter">
-      <div class="balance-meter-top"><span>Saldo atual</span><strong id="paywallBalance">0 tokens</strong></div>
-      <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
-      <div class="balance-meter-foot"><span id="paywallNeed">Faltam 45 tokens</span><span>100 / 100 usados</span></div>
-    </div>
-
-    <div class="waitlist" id="waitlistBox">
-      <div class="wl-head"><span class="wl-dot"></span><strong id="wlTitle">Fila de liberação</strong><span class="wl-badge" id="wlBadge">aberta</span></div>
-      <p class="wl-text" id="wlText">Seu acesso gratuito terminou. Entre na fila: quando uma vaga abrir, seu saldo é renovado e você continua de onde parou.</p>
-      <div class="wl-verify" id="wlVerify" hidden>
-        <p>Confirme que é você para reservar a vaga nesta sessão.</p>
-        <button class="btn btn-outline btn-sm" id="wlConfirm" type="button">Confirmar minha vaga</button>
-      </div>
-      <div class="wl-hold" id="wlHold" hidden><span class="live-dot"></span>Sua vaga fica reservada por <b id="wlHoldClock">15:00</b></div>
-      <p class="wl-mail" id="wlMail" hidden>Confirmação enviada para <b id="wlMailAddr">seu e-mail</b></p>
-      <div class="wl-status" id="wlStatus" hidden>
-        <div class="wl-row"><span>Sua posição</span><strong id="wlPos">—</strong></div>
-        <div class="wl-meter"><i id="wlFill"></i></div>
-        <div class="wl-row wl-foot"><span id="wlEta">Previsão —</span><span id="wlAhead">—</span></div>
-      </div>
-      <button class="btn btn-green btn-lg" id="wlBtn" type="button">Entrar na fila de liberação</button>
-      <div class="wl-perks">
-        <button class="btn btn-ghost btn-sm" id="wlRef" type="button">Indicar e ganhar 75</button>
-        <button class="btn btn-ghost btn-sm" id="wlBonus" type="button">Bônus diário +10</button>
-      </div>
-    </div>
-    <div class="trust-row">
-      <span>✓ 100% grátis</span>
-      <span>⚡ Liberação por vaga</span>
-      <span>🎁 Bônus enquanto espera</span>
-    </div>
-  </div>
-</section>
-
-<section class="modal" id="modalReferral" role="dialog" aria-modal="true" aria-labelledby="referralTitle" hidden>
-  <div class="modal-sheet">
-    <button class="modal-close" data-close="modalReferral" type="button" aria-label="Fechar">✕</button>
-    <span class="modal-kicker">Programa de indicação</span>
-    <h2 id="referralTitle">Ganhe 75 tokens por amigo</h2>
-    <p class="modal-sub">Envie seu link. Quando a pessoa ativar o radar e fizer a primeira busca, o bônus cai na sua conta.</p>
-    <div class="share-link" id="shareLink">https://zapradar.app/?ref=ZD000000</div>
-    <button class="btn btn-green" id="copyRefBtn" type="button">Copiar meu link</button>
-    <div class="referral-stats">
-      <div><strong id="refClicks">0</strong><span>cliques</span></div>
-      <div><strong id="refSignups">0</strong><span>ativaram</span></div>
-      <div><strong id="refTokens">0</strong><span>tokens ganhos</span></div>
-    </div>
   </div>
 </section>
 
@@ -429,10 +333,10 @@
       </div>
     </div>
     <div class="support-body" id="supportBody">
-      <div class="support-msg support-msg-in">Oi! Sou a assistente do ZapRadar. Precisa de ajuda com tokens ou com o número encontrado?</div>
+      <div class="support-msg support-msg-in">Oi! Sou a assistente do ZapRadar. Precisa de ajuda com a análise ou com o número encontrado?</div>
     </div>
     <div class="support-quick" id="supportQuick">
-      <button type="button" data-q="Meus tokens acabaram">Meus tokens acabaram</button>
+      <button type="button" data-q="Não apareceu nada">Meus tokens acabaram</button>
       <button type="button" data-q="O número está errado">O número está errado</button>
       <button type="button" data-q="Como funciona o plano FREE?">Como funciona o plano FREE?</button>
     </div>
@@ -450,7 +354,7 @@
     <h2 id="termsTitle">Termos de uso</h2>
     <div class="legal-copy">
       <p>O ZapRadar é uma ferramenta de consulta que reúne sinais públicos de diretórios, redes sociais e bases de contato para montar um dossiê do número de WhatsApp informado.</p>
-      <p>Os tokens são créditos pré-pagos consumidos por consulta e por desbloqueio de detalhes. Tokens não expiram enquanto a conta estiver ativa e não são reembolsáveis após consumo.</p>
+      <p>O acesso é gratuito e não há cobrança dentro do app. A análise e os detalhes liberados ficam salvos na sua conta.</p>
       <p>O resultado pode apresentar mais de um titular para o mesmo número. A precisão informada é uma média histórica, não uma garantia individual.</p>
       <p>Assinaturas e recargas são processadas por parceiro de pagamento. Reembolso integral em até 7 dias, conforme o Código de Defesa do Consumidor.</p>
     </div>
@@ -477,7 +381,6 @@
     <span class="modal-kicker">Validação extra</span>
     <h2 id="upgradeTitle">A verificação precisa de mais um crédito</h2>
     <p class="modal-sub" id="upgradeSub">A IA encontrou dois contatos com o mesmo perfil e precisa confirmar o titular antes de abrir a foto.</p>
-    <div class="upgrade-cost"><span id="upgradeCost">20</span> tokens</div>
     <button class="btn btn-green btn-lg" id="upgradeConfirmBtn" type="button">Autorizar verificação</button>
     <button class="link-btn" id="upgradeSkipBtn" type="button">Continuar com resultado parcial</button>
   </div>

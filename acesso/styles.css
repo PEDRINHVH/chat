@@ -854,7 +854,7 @@ body.whats-mode .app-main{padding:0}
   width: 100%;
   max-width: 432px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
