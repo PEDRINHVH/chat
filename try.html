@@ -497,7 +497,7 @@
 
     
     <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
-    <link rel="preload" href="/assets/vsl.mp4" as="fetch" crossorigin>
+    <link rel="preload" href="/assets/vsl-poster.jpg" as="image">
 
     <style>
         *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
@@ -1758,7 +1758,7 @@
         spyBtn.disabled = true;
         loadingBar.classList.add('show');
         montarPlayer();
-
+        try { oPlayer.el.preload = 'auto'; oPlayer.el.load(); } catch (e) {}
 
         const steps = [
             { pct: 20, text: '🔍 Buscando número...' },
@@ -1883,7 +1883,7 @@
         const vturbContainer = document.getElementById('vturb-container');
         vturbContainer.innerHTML =
             '<div class="zr-player zr-paused" id="zr-player">' +
-                '<video id="zr-video" class="zr-video" src="/assets/vsl.mp4" playsinline preload="auto" crossorigin="anonymous"></video>' +
+                '<video id="zr-video" class="zr-video" poster="/assets/vsl-poster.jpg" src="' + (window.matchMedia('(max-width: 899px)').matches ? '/assets/vsl-v2-480.mp4' : '/assets/vsl-v2.mp4') + '" playsinline preload="none" crossorigin="anonymous"></video>' +
                 '<button type="button" class="zr-bigplay" id="zr-bigplay" aria-label="Reproduzir">' +
                     '<svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-3-3.1-5.3-6.1-6.1C55.8 0 34 0 34 0S12.2 0 7.6 1.6c-3 .8-5.3 3.1-6.1 6.1C0 12.2 0 24 0 24s0 11.8 1.5 16.3c.8 3 3.1 5.3 6.1 6.1C12.2 48 34 48 34 48s21.8 0 26.4-1.6c3-.8 5.3-3.1 6.1-6.1C68 35.8 68 24 68 24s0-11.8-1.5-16.3z" fill="#0a0a0a" fill-opacity="0.75"/><path d="M45 24 27 14v20" fill="#fff"/></svg>' +
                 '</button>' +
