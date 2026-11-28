@@ -816,6 +816,15 @@ body.whats-mode .app-main{padding:0}
 .wa-row-side time.unread{color:#25D366;font-weight:700}
 .wa-badge{background:#25D366;color:#fff;font-size:10.5px;font-weight:700;border-radius:50%;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
 .wa-lock{font-size:10px;color:#8696a0}
+.wa-msg.blurred{filter:blur(4px);user-select:none}
+.wa-gate{align-self:center;display:flex;align-items:center;gap:9px;background:#fff8e7;border:1px solid #fde68a;border-radius:12px;padding:9px 11px;margin:9px 4px;max-width:92%;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.wa-gate-lock{font-size:16px}
+.wa-gate strong{display:block;font-size:11px;color:#92400e;line-height:1.3}
+.wa-gate b{display:block;font-size:20px;font-weight:800;color:#b45309;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.wa-gate small{display:block;font-size:9.5px;color:#a16207}
+.wa-gate.liberado{background:#f0fdf4;border-color:#86efac}
+.wa-gate.liberado strong{color:#166534}
+.wa-gate.liberado b{color:#15803d;font-size:13px}
 .wa-fab{position:fixed;right:max(16px,calc((100vw - 432px)/2 + 16px));bottom:22px;z-index:5;width:54px;height:54px;border-radius:50%;border:none;background:#25D366;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .wachat .wa-chat-bg{background:#efeae2;height:100dvh;display:flex;flex-direction:column}
 .wa-chat-top{background:#008069;color:#fff;display:flex;align-items:center;gap:9px;padding:6px 8px;flex:none}
