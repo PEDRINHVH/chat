@@ -1079,6 +1079,7 @@
 
   function exitWhats() {
     clearInterval(waClockTimer);
+    clearInterval(waGateTimer);
     document.body.classList.remove('whats-mode');
     setScreen('screenHome');
   }
@@ -1096,16 +1097,59 @@
     }).join('');
   }
 
+  let waGateTimer = null;
+
+  function waGateKey() {
+    return 'wa_wait_' + (state.accountId || state.phone || 'anon');
+  }
+
+  function waGateTotal() {
+    const q = Number(new URLSearchParams(location.search).get('espera'));
+    return q > 0 ? q * 1000 : 24 * 60 * 60 * 1000;
+  }
+
+  function waGateFormat(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    return String(Math.floor(s / 3600)).padStart(2, '0') + ':' + String(Math.floor((s % 3600) / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function waGateRun() {
+    clearInterval(waGateTimer);
+    const key = waGateKey();
+    let start = Number(localStorage.getItem(key) || 0);
+    if (!start) { start = Date.now(); try { localStorage.setItem(key, String(start)); } catch (e) {} }
+    const total = waGateTotal();
+    const gated = document.querySelectorAll('.wa-msg.is-gated');
+    function tick() {
+      const left = start + total - Date.now();
+      const banner = document.getElementById('waGate');
+      const clock = document.getElementById('waCountdown');
+      if (left <= 0) {
+        gated.forEach(function (m) { m.classList.remove('blurred'); });
+        if (banner) banner.classList.add('liberado');
+        if (clock) clock.textContent = 'liberado agora';
+        clearInterval(waGateTimer);
+        return;
+      }
+      gated.forEach(function (m) { m.classList.add('blurred'); });
+      if (clock) clock.textContent = waGateFormat(left);
+    }
+    tick();
+    waGateTimer = setInterval(tick, 1000);
+  }
+
   function openWaChat() {
     const box = $('#waMessages');
     let html = '<div class="wa-day">Ontem</div>';
     WA_MSGS.forEach(function (m, i) {
       if (i === 13) html += '<div class="wa-day">Hoje</div>';
-      html += '<div class="wa-msg wa-msg-' + m[0] + '">' + m[1] + '<time>' + m[2] + (m[0] === 'out' ? ' <span class="tick">✓✓</span>' : '') + '</time></div>';
+      if (i === 17) html += '<div class="wa-gate" id="waGate"><span class="wa-gate-lock">🔒</span><div><strong>O restante desta conversa libera em</strong><b id="waCountdown">24:00:00</b><small>aguarde para ver as próximas mensagens</small></div></div>';
+      html += '<div class="wa-msg wa-msg-' + m[0] + (i >= 17 ? ' is-gated' : '') + '">' + m[1] + '<time>' + m[2] + (m[0] === 'out' ? ' <span class="tick">✓✓</span>' : '') + '</time></div>';
     });
     box.innerHTML = html;
     setScreen('screenWachat');
-    box.scrollTop = box.scrollHeight;
+    box.scrollTop = 0;
+    waGateRun();
   }
 
   function bind() {
@@ -1170,7 +1214,7 @@
     $('#conversationBtn').addEventListener('click', unlockConversation);
     $('#newSearchBtn').addEventListener('click', () => { setScreen('screenHome'); $('#personPhone').focus(); });
     $('#waBackList').addEventListener('click', exitWhats);
-    $('#waBackChat').addEventListener('click', () => setScreen('screenWhats'));
+    $('#waBackChat').addEventListener('click', () => { clearInterval(waGateTimer); setScreen('screenWhats'); });
     $('#waChatList').addEventListener('click', (e) => {
       const b = e.target.closest('[data-chat]');
       if (!b) return;
