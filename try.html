@@ -1773,10 +1773,12 @@
         const tentarTocar = function () {
             if (!oPlayer || oPlayer.paused === false || tentativas++ > 25) return;
             try {
-                const p = oPlayer.play();
+                const v = oPlayer.el;
+                if (v) { v.muted = false; }
+                const p = v ? v.play() : oPlayer.play();
                 if (p && p.catch) p.catch(function () {});
             } catch (e) {}
-            setTimeout(tentarTocar, 100);
+            setTimeout(tentarTocar, 120);
         };
         tentarTocar();
     }
